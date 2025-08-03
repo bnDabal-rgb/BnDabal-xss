@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>discord.gg/Drux</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://cdn.discordapp.com/attachments/1371869338008555611/1401320611178872832/image.png?ex=688fd904&is=688e8784&hm=ec84b6ef5c2ba58c92986e0f8f7b98cde59ae6e84fc9af58b778105535364e2e&') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Bold;
+            color: #0000ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .image-container img {
+            width: 750px; 
+            height: auto;
+            border: 2px solid #FFFFFF; 
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 255, 255. 0.7); 
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #FFFFFF; 
+            text-shadow: 0px 0px 8px #0000, 0px 0px 15px #FFFFFF, 0px 0px 25px #0000ff; 
+            letter-spacing: 4.5px; 
+            white-space: pre-wrap;
+        }
+        .text {
+            margin-top: 20px;
+            font-size: 3em; 
+            color: #FFFFFF; 
+            text-shadow: 0px 0px 8px #0000, 0px 0px 15px #FFFFFF, 0px 0px 25px #0000ff; 
+            letter-spacing: 4.5px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <img src="https://cdn.discordapp.com/attachments/1371869338008555611/1401320296727842836/image.png?ex=688fd8ba&is=688e873a&hm=d17353c50c063569c338c7dcf063fc034064c80358cdec0b8eb449eb871d7efb&">
+    </div>
+    <audio autoplay loop>
+        <source src="https://cdn.discordapp.com/attachments/789622794588520518/1401349607396606083/Nasheed_-_Darbuna_Darbun_-_with_English_translation.mp3?ex=688ff406&is=688ea286&hm=5d6aa761bfa10a5899c503349c7b9706f1b0b1afaad11587431276dd07fe6cc7&" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="info" id="ip-info">
+        <strong>IP: <span id="ip"></span></strong><br>
+        <span><strong>City:</strong> <span id="city"></span></span><br>
+        <span><strong>Region:</strong> <span id="region"></span></span><br>
+        <span><strong>Country:</strong> <span id="country"></span></span><br>
+        <span><strong>Location:</strong> <span id="loc"></span></span><br>
+        <span><strong>Organization:</strong> <span id="org"></span></span><br>
+        <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+    </div>
+    <div class="text">discord.gg/Drux</div>
+        <div class="text">BnDabal Said Hi :</div>
+
+    <script>
+         fetch('https://ipinfo.io/json')
+        .then(response => response.json())
+        .then(data => {
+            delete data.readme;
+            const infoDiv = document.getElementById('ip-info');
+            infoDiv.textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
